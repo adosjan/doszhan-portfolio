@@ -69,7 +69,7 @@ async function respond(s,text){
   }
   if(human)reply=tr("Это уточнит сотрудник. Под чатом можно посмотреть пример заявки на обратную связь.","A specialist can confirm that. Try the sample callback request below.");
   else if(!pool.length)reply=tr("В этих пределах вариантов нет. Какой бюджет можно рассмотреть?","No matching offer in this range. What budget could work?");
-  else if(has(/не хочу|не нужен|без |without |except /))reply=asks[s.industry];
+  else if(has(/(^|\s)(не хочу|не нужен|без |without |except )/))reply=asks[s.industry];
   else if(s.industry==="realty"&&has(/спальн.*гостин|гостин.*спальн|separate bedroom/)&&pool.some(v=>v.id==="two")){
     selected=pool.filter(v=>v.id==="two");
     reply=tr("Можно рассмотреть двухкомнатную квартиру. Планировку уточнит агент.","Consider the two-room apartment. An agent can confirm the layout.");
