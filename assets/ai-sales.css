@@ -1,0 +1,98 @@
+.sales-page .hero{padding:76px 0 45px}
+.sales-page .hero h1{max-width:850px}
+.sales-page #demo{padding:30px 0 64px;scroll-margin-top:78px}
+.sales-page #contact{scroll-margin-top:78px}
+.sales-console{display:grid;grid-template-columns:280px minmax(0,1fr);border:1px solid #354767;border-radius:22px;overflow:hidden;background:#0c1628;box-shadow:0 24px 55px #0005}
+.sales-controls{padding:24px;background:#121e34;border-right:1px solid #354767}
+.sales-controls h3{margin:0 0 14px;font-size:15px;color:#cfdcf2}
+.sales-industry{display:grid;gap:8px}
+.sales-console button,.sales-console input,.sales-console textarea{font:inherit}
+.sales-console button:not(.btn){cursor:pointer;background:#15243c;border:1px solid #3c5174;border-radius:9px;color:#dce8fa;padding:8px 12px;text-align:left}
+.sales-console button[aria-pressed="true"]{background:#254976;border-color:#71abff;color:white}
+.sales-console button:disabled{cursor:not-allowed;opacity:.55}
+.sales-console :focus-visible,.sales-page .btn:focus-visible{outline:2px solid #8fcaff;outline-offset:3px}
+.sales-fields{color:#aec0dc;font-size:.9rem;margin:22px 0 0}
+.sales-fields dt{font-weight:700;color:#dce8fa}
+.sales-fields dd{margin:0 0 12px;overflow-wrap:anywhere}
+.sales-chat{min-width:0;display:flex;flex-direction:column}
+.sales-chat-head{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 20px;border-bottom:1px solid #2b3b57}
+.sales-chat-head strong{font-size:1rem}
+.sales-status{font-size:.82rem;color:#a9bed8;margin:2px 0 0}
+.sales-thread{height:325px;overflow:auto;padding:17px 20px;display:flex;flex-direction:column;gap:12px}
+.sales-message{max-width:min(100%,640px);margin:0;background:#172744;color:#ecf4ff;border-radius:12px;padding:10px 14px;overflow-wrap:anywhere;white-space:pre-wrap}
+.sales-message.user{align-self:flex-end;background:#284468}
+.sales-item{display:block;padding:8px 11px;margin:7px 0 0;background:#0e1c31;border:1px solid #3a4f71;border-radius:8px;white-space:normal}
+.sales-item strong{color:#a9ceff}
+.sales-prompts{display:flex;gap:7px;flex-wrap:wrap;padding:0 20px 10px}
+.sales-prompts button{font-size:.82rem!important}
+.sales-composer{display:flex;gap:8px;align-items:end;padding:12px 20px;border-top:1px solid #2b3b57}
+.sales-console textarea,.sales-console input:not([type=checkbox]){width:100%;min-width:0;background:#081322;color:#fff;border:1px solid #4d6386;border-radius:9px;padding:9px}
+.sales-composer textarea{min-height:48px;resize:vertical}
+.sales-console .btn{cursor:pointer;border:0;white-space:nowrap}
+.sales-action{padding:4px 20px 14px}
+.sales-lead{padding:14px 20px;background:#111f36;border-top:1px solid #3a4f71}
+.sales-lead label{display:block;margin:7px 0}
+.sales-lead input[type=checkbox]{margin-right:6px}
+.sales-lead .details{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.sales-note{color:#afc2de;font-size:.85rem}
+.sales-error{color:#ffb3c1}
+.sales-console [hidden]{display:none}
+@media(max-width:720px){
+  .sales-console{grid-template-columns:1fr}
+  .sales-controls{border-right:0;border-bottom:1px solid #354767;padding:15px}
+  .sales-industry{grid-template-columns:1fr 1fr}
+  .sales-fields{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;margin-top:13px}
+  .sales-fields dd{margin:0}
+  .sales-thread,.sales-chat-head,.sales-composer,.sales-lead{padding-left:12px;padding-right:12px}
+  .sales-prompts,.sales-action{padding-left:12px;padding-right:12px}
+}
+.sales-sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:root{--muted:#59617c;--blue:#5642ef;--line:#dce0ee;color-scheme:light}
+body.sales-page{background:radial-gradient(ellipse 45% 590px at 78% 8%,#ebe8ff,transparent),#f8f9fe;color:#141934;font-family:"Segoe UI",Arial,sans-serif}
+.sales-page .container{width:min(1180px,91%)}
+.header{background:#f8f9fee8;border-color:var(--line)}
+.logo{font-size:26px}.links,.lang-switch a{color:#47516b}.lang-switch{border-color:var(--line);background:white}
+.lang-switch a[aria-current=page],.primary,.nav-cta{color:white;background:#5140e6;border:0}
+.secondary{color:#222546;background:white;border-color:#d4d6ea}
+.sales-page .hero{display:grid;grid-template-columns:53% 47%;align-items:center;padding:64px 0 86px}
+.sales-page .hero h1{font-size:clamp(45px,5.4vw,80px);font-weight:720;line-height:1.02;margin:24px 0;letter-spacing:-.056em}
+.hero em{font-style:normal;color:#5541ee}
+.kicker{display:flex;align-items:center;gap:11px;letter-spacing:1.8px;font-size:12px;color:#5347ba;font-weight:700}
+.kicker i{width:9px;height:9px;background:#6352f8;border-radius:50%;box-shadow:0 0 0 5px #e6e3ff;margin-left:5px}
+.lead{max-width:500px;line-height:1.55}
+.primary{box-shadow:0 6px 20px #5441ed29}
+.voice-stage{position:relative;text-align:center;background:radial-gradient(ellipse closest-side,#c7baff8c,transparent);min-width:0}
+#sphere{display:block;width:100%;margin:-4% auto}
+#sample{position:relative;display:inline-flex;align-items:center;gap:14px;background:#ffffffec;color:#232348;border:1px solid white;box-shadow:0 12px 38px #48488b24;border-radius:36px;padding:10px 20px 10px 10px;font:600 15px "Segoe UI",sans-serif;cursor:pointer;transition:transform .25s}
+#sample:hover{transform:translateY(-3px)}#sample b{background:#5140e6;color:white;border-radius:50%;width:38px;line-height:38px}
+#sample-note{display:block;position:absolute;width:100%;color:#804036}
+.bars{display:inline-flex;align-items:center;gap:3px;height:24px}
+.bars i{height:var(--h);width:3px;background:#6951ff;border-radius:5px}
+.speaking .bars i,.listening .bars i{animation:pulse .48s ease infinite alternate}
+.bars i:nth-child(even){animation-delay:-.3s}.bars i:nth-child(3n){animation-delay:-.55s}
+@keyframes pulse{to{transform:scaleY(.22)}}
+#demo{background:#eff1fb;border-block:1px solid var(--line)}
+.sales-page #demo{padding-top:56px}
+.sales-console,.sales-controls,.sales-lead,.sales-item,.sales-console button:not(.btn),.sales-console textarea,.sales-console input:not([type=checkbox]),.sales-chat-head,.sales-composer,.step,.contact,.footer{background:white;color:#1c2346;border-color:var(--line)}
+.sales-console{box-shadow:0 18px 55px #3235690d}
+.sales-controls,.sales-lead,.sales-message{background:#f7f8fe;color:#1c2346}
+.sales-controls h3,.sales-fields dt,.sales-item strong,.sales-controls a{color:#4938ba}
+.sales-fields,.sales-status,.sales-note,.contact p,.footer{color:#565e7a}
+.sales-error{color:#b12742}
+.sales-message.user,.sales-console button[aria-pressed=true]{background:#5041df;color:white}
+.sales-console button:not(:disabled):hover{border-color:#7567f6}
+.sales-thread{height:275px}
+.voice-tools{padding:6px 20px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px}
+.voice-tools select{max-width:100%;background:white;color:#303858;padding:9px;border:1px solid var(--line);border-radius:9px}
+#voice-note{flex-basis:100%}#voice-note:empty{display:none}
+.step{border-radius:18px;border:1px solid var(--line);counter-increment:step}
+.steps{counter-reset:step;margin-top:30px}
+.step:before{content:"0" counter(step);font-weight:bold;color:#5443de}
+.benefits .step:before{content:"✓"}
+section{padding:54px 0;scroll-margin-top:76px}
+#faq details{padding:20px 0;border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-size:19px;font-weight:600}details p{color:var(--muted);max-width:760px}
+.contact{background:#191940;color:white}.contact p{color:#d9dbfa}
+@media(max-width:850px){.sales-page .hero{grid-template-columns:1fr;padding:40px 0}.voice-stage{width:min(360px,100%);margin:22px auto 0}.lead{font-size:17px}.nav{gap:8px}.nav-cta{display:none}.buttons .btn{padding:12px 15px}.sales-page #demo{padding-top:34px}.sales-page .hero h1{font-size:clamp(35px,10vw,60px)}.contact{padding:24px}.voice-tools{padding:8px 12px}.sales-composer{flex-wrap:wrap}.sales-composer textarea{flex:1 1 155px}.sales-lead .details{grid-template-columns:1fr}.sales-industry button{overflow-wrap:anywhere;min-width:0;font-size:14px}.sales-fields{grid-template-columns:auto minmax(0,1fr)}}
+@media(max-width:540px){.buttons .btn{width:100%}.voice-stage{width:85%}.sales-page .hero h1{margin:16px 0}.lead{margin-bottom:20px}.nav{height:62px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before{animation:none!important;transition:none!important}}

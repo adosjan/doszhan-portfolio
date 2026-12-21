@@ -1,0 +1,22 @@
+{
+  "auto": [
+    {"id":"city","ru":"City — компактный седан","en":"City — compact sedan","price":9100000,"detail_ru":"Автомат, 5 мест, багажник 470 л.","detail_en":"Automatic, five seats, 470 L boot."},
+    {"id":"family","ru":"Family — семейный кроссовер","en":"Family — family crossover","price":12900000,"detail_ru":"Автомат, 5 мест, багажник 560 л.","detail_en":"Automatic, five seats, 560 L boot."},
+    {"id":"tour","ru":"Tour — семиместный кроссовер","en":"Tour — seven-seat crossover","price":15800000,"detail_ru":"Полный привод, 7 мест, тест-драйв по заявке.","detail_en":"AWD, seven seats, test-drive inquiry available."}
+  ],
+  "realty": [
+    {"id":"studio","ru":"Студия в Алматы","en":"Studio in Almaty","price":27500000,"detail_ru":"28 м², Ауэзовский район, вторичный рынок.","detail_en":"28 m², Auezov district, resale."},
+    {"id":"two","ru":"Двухкомнатная квартира в Алматы","en":"Two-room apartment in Almaty","price":43500000,"detail_ru":"54 м², Бостандыкский район, вторичный рынок.","detail_en":"54 m², Bostandyk district, resale."},
+    {"id":"rent","ru":"Аренда двухкомнатной квартиры в Астане","en":"Two-room rental in Astana","price":245000,"detail_ru":"245 000 ₸ в месяц, 52 м², район Есиль.","detail_en":"245,000 KZT per month, 52 m², Esil district."}
+  ],
+  "dental": [
+    {"id":"consult","ru":"Первичная консультация","en":"Initial consultation","price":8000,"detail_ru":"Время подтверждает администратор. Клинические решения принимает врач.","detail_en":"Reception confirms the time. Clinical decisions are made by a dentist."},
+    {"id":"clean","ru":"Профессиональная гигиена","en":"Professional cleaning","price":28000,"detail_ru":"Пример стоимости. Состав и итоговую цену подтверждает клиника.","detail_en":"Sample price. The clinic confirms scope and final cost."},
+    {"id":"ortho","ru":"Консультация ортодонта","en":"Orthodontic consultation","price":12000,"detail_ru":"Администратор свяжется для согласования времени.","detail_en":"Reception will contact you to coordinate a time."}
+  ],
+  "shop": [
+    {"id":"desk","ru":"Настольная лампа Focus","en":"Focus desk lamp","price":14900,"detail_ru":"Регулировка яркости, питание от USB-C.","detail_en":"Adjustable brightness, USB-C power."},
+    {"id":"headset","ru":"Наушники Loop","en":"Loop headphones","price":29900,"detail_ru":"Bluetooth, до 28 часов по демонстрационной спецификации.","detail_en":"Bluetooth, up to 28 hours in the sample specification."},
+    {"id":"backpack","ru":"Рюкзак Carry, 20 л","en":"Carry backpack, 20 L","price":21900,"detail_ru":"Отделение для ноутбука до 15,6 дюйма.","detail_en":"Fits laptops up to 15.6 inches."}
+  ]
+}

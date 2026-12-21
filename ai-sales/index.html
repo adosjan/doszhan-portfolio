@@ -3,23 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080d19">
+  <meta name="theme-color" content="#f7f8fe">
   <title>ИИ-менеджеры по продажам для бизнеса в Казахстане | Doszhan</title>
   <meta name="description" content="ИИ-менеджеры для первичной обработки заявок в Казахстане: ответы по базе знаний, квалификация лидов, запись на консультацию и передача в CRM.">
   <link rel="canonical" href="https://doszhan-dev.pages.dev/ai-sales/">
   <link rel="alternate" hreflang="ru" href="https://doszhan-dev.pages.dev/ai-sales/">
   <link rel="alternate" hreflang="en" href="https://doszhan-dev.pages.dev/en/ai-sales/">
   <link rel="stylesheet" href="/assets/site.css">
-</head>
-<body class="service-page">
+  <link rel="stylesheet" href="/assets/ai-sales.css">
+  <script type="module" src="/assets/ai-sales.js"></script>
+<script defer src="/assets/sphere.js"></script></head>
+<body class="service-page sales-page">
   <header class="header">
     <nav class="container nav" aria-label="Основная навигация">
       <a class="logo" href="/">Doszhan<span>.</span></a>
       <div class="links">
         <a href="/">Главная</a>
-        <a href="#use-cases">Задачи</a>
-        <a href="#process">Как работаю</a>
-      </div>
+        <a href="#demo">Демо</a>
+        <a href="#process">Внедрение</a>
+      <a href="#faq">FAQ</a></div>
       <div class="nav-actions">
         <div class="lang-switch" aria-label="Выбрать язык"><a href="/ai-sales/" lang="ru" hreflang="ru" aria-current="page">RU</a><a href="/en/ai-sales/" lang="en" hreflang="en">EN</a></div>
         <a class="nav-cta" href="#contact">Обсудить ↗</a>
@@ -27,73 +29,67 @@
     </nav>
   </header>
   <main>
-    <div class="container hero">
-      <span class="eyebrow"><span class="dot" aria-hidden="true"></span> Для бизнеса в Казахстане</span>
-      <h1 class="gradient">ИИ-менеджеры по продажам</h1>
-      <p class="lead">ИИ-менеджер отвечает на первичные вопросы, уточняет потребность клиента и передаёт заявку сотруднику вместе с контекстом. Сценарий можно настроить под русскоязычные и казахскоязычные обращения, используя согласованные материалы и примеры диалогов.</p>
-      <div class="buttons">
-        <a class="btn primary" href="https://wa.me/77783252075?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%98%D0%98-%D0%BC%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80%D0%B0%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%D0%BC.%20%D0%9A%D0%B0%D0%BD%D0%B0%D0%BB%D1%8B%20%D0%B8%20%D1%82%D0%B8%D0%BF%D1%8B%20%D0%B7%D0%B0%D1%8F%D0%B2%D0%BE%D0%BA%3A%20" target="_blank" rel="noopener noreferrer">Написать в WhatsApp ↗</a>
-        <a class="btn secondary" href="#use-cases">Что можно сделать ↓</a>
+  <div class="container hero">
+    <div><div class="kicker"><i></i> ГОЛОС И ЧАТ &nbsp; / &nbsp; RU + EN</div>
+    <h1>ИИ-менеджер<br>по продажам<br><em>для бизнеса</em></h1>
+    <p class="lead">Отвечает по вашему каталогу, помогает с выбором и передаёт заявку с контактами в Telegram.</p>
+    <div class="buttons"><a class="btn primary" href="#demo">Попробовать бесплатно <span aria-hidden="true">↓</span></a><a class="btn secondary" href="#contact">Обсудить внедрение</a></div></div>
+    <div class="voice-stage"><canvas id="sphere" width="940" height="860" aria-hidden="true"></canvas>
+    <button id="sample" type="button"><b>▶</b><span>Послушать голос</span><span class="bars" aria-hidden="true"><i style="--h:6px"></i><i style="--h:11px"></i><i style="--h:18px"></i><i style="--h:10px"></i><i style="--h:24px"></i><i style="--h:15px"></i><i style="--h:8px"></i><i style="--h:18px"></i><i style="--h:12px"></i><i style="--h:6px"></i></span></button><small id="sample-note" role="status"></small></div>
+  </div>
+  <section id="demo">
+    <div class="container">
+      <h2 class="section-title">Попробуйте в роли клиента</h2>
+      <p class="section-note">Выберите отрасль и задайте вопрос своими словами.</p>
+      <div class="sales-console">
+        <aside class="sales-controls">
+          <h3>Отрасль</h3>
+          <div class="sales-industry">
+            <button type="button" data-industry="auto" aria-pressed="false" disabled>Автосалон</button>
+            <button type="button" data-industry="realty" aria-pressed="false" disabled>Агентство недвижимости</button>
+            <button type="button" data-industry="dental" aria-pressed="false" disabled>Стоматология</button>
+            <button type="button" data-industry="shop" aria-pressed="false" disabled>Интернет-магазин</button>
+          </div>
+          <dl class="sales-fields"><dt>Потребность</dt><dd id="sales-need">—</dd><dt>Бюджет</dt><dd id="sales-budget">—</dd></dl>
+        </aside>
+        <div class="sales-chat">
+          <div class="sales-chat-head">
+            <div><strong>ИИ-менеджер</strong><p class="sales-status" id="sales-status" role="status">Подключение к модели…</p></div>
+            <button type="button" id="sales-reset" disabled>Новый диалог</button>
+          </div>
+          <div class="sales-thread" id="sales-thread" role="log" aria-label="ИИ-менеджер" tabindex="0"></div>
+          <div class="sales-prompts" id="sales-prompts"></div>
+          <form id="sales-chat-form" class="sales-composer">
+            <label class="sales-sr" for="sales-message">Сообщение</label>
+            <textarea id="sales-message" rows="1" maxlength="1200" placeholder="Спросите о товарах или услугах" required></textarea>
+            <button id="sales-send" class="btn primary" disabled>Отправить</button>
+          </form>
+          <div class="sales-action"><button id="sales-show-lead" type="button" disabled>Создать тестовую заявку</button></div>
+          <form id="sales-lead-form" class="sales-lead" aria-label="Создать тестовую заявку" hidden>
+            <div class="details" id="sales-contact-fields" hidden>
+              <label>Имя<input id="sales-name" maxlength="80" autocomplete="name"></label>
+              <label>Email или телефон<input id="sales-contact" maxlength="120"></label>
+            </div>
+            <label class="sales-note"><input id="sales-consent" type="checkbox" required><span id="sales-consent-text"></span></label>
+            <button id="sales-submit" class="btn primary">Сохранить тестовую заявку</button>
+            <p id="sales-lead-result" role="status"></p>
+          </form>
+        </div>
       </div>
+      <p id="sales-disclosure" class="sales-note"></p>
     </div>
-    <section id="use-cases">
-      <div class="container">
-        <h2 class="section-title">Какие задачи решает услуга</h2>
-        <div class="grid">
-          <div class="card">
-            <h3>Первичный диалог</h3>
-            <p>Отвечает по утверждённым условиям, задаёт уточняющие вопросы и собирает только сведения, нужные для обработки заявки.</p>
-          </div>
-          <div class="card">
-            <h3>Запись и передача заявки</h3>
-            <p>Предлагает доступное время, если есть интеграция с календарём, либо передаёт запрос и краткое резюме менеджеру или в CRM.</p>
-          </div>
-          <div class="card">
-            <h3>Передача разговора сотруднику</h3>
-            <p>Переводит диалог на человека при нестандартном запросе, споре или отсутствии подтверждённого ответа. Условия сделки остаются под контролем команды.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section id="process">
-      <div class="container">
-        <h2 class="section-title">Как проходит работа</h2>
-        <div class="steps">
-          <div class="step">
-            <h3>Согласовать сценарий</h3>
-            <p>Определяем канал, обязательные вопросы, источники ответов и условия передачи лида.</p>
-          </div>
-          <div class="step">
-            <h3>Подключить источники и инструменты</h3>
-            <p>Готовим базу знаний, проверяем доступные API и настраиваем передачу заявки.</p>
-          </div>
-          <div class="step">
-            <h3>Проверить диалоги</h3>
-            <p>Тестируем типовые и нестандартные обращения на нужных языках, включая потерю связи с CRM.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section id="contact">
-      <div class="container">
-        <div class="contact">
-          <h2 class="section-title">Обсудим вашу задачу</h2>
-          <p>Для обсуждения пришлите примеры входящих обращений без персональных данных, перечень каналов, название CRM и правила, по которым менеджер принимает заявку.</p>
-          <a class="btn primary" href="https://wa.me/77783252075?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%98%D0%98-%D0%BC%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80%D0%B0%20%D0%BF%D0%BE%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%D0%B0%D0%BC.%20%D0%9A%D0%B0%D0%BD%D0%B0%D0%BB%D1%8B%20%D0%B8%20%D1%82%D0%B8%D0%BF%D1%8B%20%D0%B7%D0%B0%D1%8F%D0%B2%D0%BE%D0%BA%3A%20" target="_blank" rel="noopener noreferrer">Написать в WhatsApp ↗</a>
-        </div>
-      </div>
-    </section>
-    <section id="related">
-      <div class="container">
-        <h2 class="section-title">Другие услуги</h2>
-        <div class="buttons">
-          <a class="btn secondary" href="/automation/">Автоматизация бизнеса</a>
-          <a class="btn secondary" href="/chatbots/">Разработка чат-ботов</a>
-          <a class="btn secondary" href="/websites/">Разработка сайтов</a>
-        </div>
-      </div>
-    </section>
-  </main>
+  </section>
+  <section class="container benefits"><h2 class="section-title">От вопроса до заявки</h2><div class="steps"><article class="step"><h3>Ответы по каталогу</h3><p>Менеджер берёт цены и характеристики из вашего списка товаров и услуг.</p></article><article class="step"><h3>Подбор по бюджету</h3><p>Уточняет задачу клиента и предлагает более доступный вариант, если цена высока.</p></article><article class="step"><h3>Контекст для команды</h3><p>Сотрудник видит запрос, бюджет и контакт клиента, который согласился на связь.</p></article></div></section><section id="process">
+    <div class="container"><h2 class="section-title">Внедрение для вашего бизнеса</h2><p class="section-note">Начнём с платного пилота для одной отрасли и одного входящего канала. После согласования каталога и сценариев предложу фиксированную стоимость и сроки.</p>
+      <div class="steps"><article class="step"><h3>Каталог и правила</h3><p>Настроим ответы по вашим товарам, ценам и условиям. Нестандартные вопросы, скидки и время записи подтверждает сотрудник.</p></article>
+<article class="step"><h3>Заявки в Telegram</h3><p>С согласия клиента заявка с контактом, потребностью и бюджетом сохраняется и передаётся владельцу через его бота.</p></article>
+<article class="step"><h3>Приёмка на диалогах</h3><p>Вместе проверим русский и английский, типовые возражения, доставку заявки и доступ к истории.</p></article></div>
+    </div>
+  </section>
+  <section id="faq" class="container"><h2 class="section-title">Частые вопросы</h2><details><summary>Можно попробовать без регистрации?</summary><p>Да. Выберите отрасль, задайте вопрос и создайте заявку с тестовыми данными. В демо она остаётся на этом компьютере.</p></details><details><summary>Что произойдёт, если ответа нет в каталоге?</summary><p>Менеджер предложит оставить заявку. Скидки, наличие и нестандартные условия подтверждает сотрудник.</p></details><details><summary>Как поговорить голосом?</summary><p>Включите озвучку, нажмите «Микрофон» и разрешите доступ. Проверьте текст и отправьте его. Остановить голос можно кнопкой «Стоп» или Esc. Набор голосов зависит от браузера и устройства.</p></details><details><summary>Сколько стоит внедрение?</summary><p>Цена зависит от каталога и каналов связи. Напишите, чем занимается компания и куда приходят заявки, чтобы получить оценку.</p></details></section><section id="contact"><div class="container contact">
+    <h2 class="section-title">Обсудим пилот</h2><p>Для расчёта пришлите отрасль, входящий канал и несколько обезличенных обращений.</p><div class="buttons"><a class="btn primary" href="https://t.me/adosjan333" target="_blank" rel="noopener noreferrer">Telegram ↗</a><a class="btn secondary" href="https://wa.me/77783252075?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%B2%D0%BD%D0%B5%D0%B4%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%98%D0%98-%D0%BC%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80%D0%B0.%20%D0%9E%D1%82%D1%80%D0%B0%D1%81%D0%BB%D1%8C%20%D0%B8%20%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB%3A%20" target="_blank" rel="noopener noreferrer">Заказать внедрение · WhatsApp</a><a class="btn secondary" href="https://wa.me/77783252075?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E%20%D0%BF%D0%BE%20%D0%98%D0%98-%D0%BC%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80%D1%83%20%D0%B4%D0%BB%D1%8F%20%D0%B2%D1%85%D0%BE%D0%B4%D1%8F%D1%89%D0%B8%D1%85%20%D0%B7%D0%B0%D1%8F%D0%B2%D0%BE%D0%BA." target="_blank" rel="noopener noreferrer">Получить консультацию</a></div>
+  </div></section>
+</main>
   <footer class="footer">
     <div class="container footer-inner">
       <span>© 2026 Doszhan. Разработка и ИИ-решения.</span>

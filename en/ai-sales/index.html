@@ -3,23 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080d19">
+  <meta name="theme-color" content="#f7f8fe">
   <title>AI Sales Assistants for Businesses in Kazakhstan | Doszhan</title>
   <meta name="description" content="AI sales assistants for businesses in Kazakhstan. Answer approved FAQs, qualify leads, schedule consultations and hand conversations over to your team.">
   <link rel="canonical" href="https://doszhan-dev.pages.dev/en/ai-sales/">
   <link rel="alternate" hreflang="ru" href="https://doszhan-dev.pages.dev/ai-sales/">
   <link rel="alternate" hreflang="en" href="https://doszhan-dev.pages.dev/en/ai-sales/">
   <link rel="stylesheet" href="/assets/site.css">
-</head>
-<body class="service-page">
+  <link rel="stylesheet" href="/assets/ai-sales.css">
+  <script type="module" src="/assets/ai-sales.js"></script>
+<script defer src="/assets/sphere.js"></script></head>
+<body class="service-page sales-page">
   <header class="header">
     <nav class="container nav" aria-label="Main navigation">
       <a class="logo" href="/en">Doszhan<span>.</span></a>
       <div class="links">
         <a href="/en">Home</a>
-        <a href="#use-cases">Use cases</a>
+        <a href="#demo">Demo</a>
         <a href="#process">Process</a>
-      </div>
+      <a href="#faq">FAQ</a></div>
       <div class="nav-actions">
         <div class="lang-switch" aria-label="Select language"><a href="/ai-sales/" lang="ru" hreflang="ru">RU</a><a href="/en/ai-sales/" lang="en" hreflang="en" aria-current="page">EN</a></div>
         <a class="nav-cta" href="#contact">Get in touch ↗</a>
@@ -27,73 +29,67 @@
     </nav>
   </header>
   <main>
-    <div class="container hero">
-      <span class="eyebrow"><span class="dot" aria-hidden="true"></span> For businesses in Kazakhstan</span>
-      <h1 class="gradient">AI sales assistants</h1>
-      <p class="lead">An AI sales assistant handles the first conversation, clarifies what the customer needs and sends the request to your team with context. Russian and Kazakh conversations can be configured using approved materials and representative examples.</p>
-      <div class="buttons">
-        <a class="btn primary" href="https://wa.me/77783252075?text=Hello!%20I%20would%20like%20to%20discuss%20an%20AI%20sales%20assistant.%20Channels%20and%20types%20of%20inquiries%3A%20" target="_blank" rel="noopener noreferrer">Message on WhatsApp ↗</a>
-        <a class="btn secondary" href="#use-cases">Explore use cases ↓</a>
+  <div class="container hero">
+    <div><div class="kicker"><i></i> VOICE & CHAT &nbsp; / &nbsp; RU + EN</div>
+    <h1>AI sales assistant<br><em>for your business</em></h1>
+    <p class="lead">Answers questions from your catalogue, guides the purchase and sends enquiries to your team on Telegram.</p>
+    <div class="buttons"><a class="btn primary" href="#demo">Try for free <span aria-hidden="true">↓</span></a><a class="btn secondary" href="#contact">Discuss setup</a></div></div>
+    <div class="voice-stage"><canvas id="sphere" width="940" height="860" aria-hidden="true"></canvas>
+    <button id="sample" type="button"><b>▶</b><span>Hear the voice</span><span class="bars" aria-hidden="true"><i style="--h:6px"></i><i style="--h:11px"></i><i style="--h:18px"></i><i style="--h:10px"></i><i style="--h:24px"></i><i style="--h:15px"></i><i style="--h:8px"></i><i style="--h:18px"></i><i style="--h:12px"></i><i style="--h:6px"></i></span></button><small id="sample-note" role="status"></small></div>
+  </div>
+  <section id="demo">
+    <div class="container">
+      <h2 class="section-title">Try a conversation as a customer</h2>
+      <p class="section-note">Choose an industry and ask a question in your own words.</p>
+      <div class="sales-console">
+        <aside class="sales-controls">
+          <h3>Industry</h3>
+          <div class="sales-industry">
+            <button type="button" data-industry="auto" aria-pressed="false" disabled>Car dealership</button>
+            <button type="button" data-industry="realty" aria-pressed="false" disabled>Real estate agency</button>
+            <button type="button" data-industry="dental" aria-pressed="false" disabled>Dental clinic</button>
+            <button type="button" data-industry="shop" aria-pressed="false" disabled>Online store</button>
+          </div>
+          <dl class="sales-fields"><dt>Customer need</dt><dd id="sales-need">—</dd><dt>Budget</dt><dd id="sales-budget">—</dd></dl>
+        </aside>
+        <div class="sales-chat">
+          <div class="sales-chat-head">
+            <div><strong>AI sales assistant</strong><p class="sales-status" id="sales-status" role="status">Connecting to the model…</p></div>
+            <button type="button" id="sales-reset" disabled>New conversation</button>
+          </div>
+          <div class="sales-thread" id="sales-thread" role="log" aria-label="AI sales assistant" tabindex="0"></div>
+          <div class="sales-prompts" id="sales-prompts"></div>
+          <form id="sales-chat-form" class="sales-composer">
+            <label class="sales-sr" for="sales-message">Message</label>
+            <textarea id="sales-message" rows="1" maxlength="1200" placeholder="Ask about products or services" required></textarea>
+            <button id="sales-send" class="btn primary" disabled>Send</button>
+          </form>
+          <div class="sales-action"><button id="sales-show-lead" type="button" disabled>Create a sample request</button></div>
+          <form id="sales-lead-form" class="sales-lead" aria-label="Create a sample request" hidden>
+            <div class="details" id="sales-contact-fields" hidden>
+              <label>Name<input id="sales-name" maxlength="80" autocomplete="name"></label>
+              <label>Email or phone<input id="sales-contact" maxlength="120"></label>
+            </div>
+            <label class="sales-note"><input id="sales-consent" type="checkbox" required><span id="sales-consent-text"></span></label>
+            <button id="sales-submit" class="btn primary">Save sample request</button>
+            <p id="sales-lead-result" role="status"></p>
+          </form>
+        </div>
       </div>
+      <p id="sales-disclosure" class="sales-note"></p>
     </div>
-    <section id="use-cases">
-      <div class="container">
-        <h2 class="section-title">What this service can do</h2>
-        <div class="grid">
-          <div class="card">
-            <h3>First response</h3>
-            <p>Answers from approved information, asks follow-up questions and collects only the details needed to process the inquiry.</p>
-          </div>
-          <div class="card">
-            <h3>Booking and lead handoff</h3>
-            <p>Offers an available time when a calendar is connected, or sends the request and a summary to a team member or CRM.</p>
-          </div>
-          <div class="card">
-            <h3>Human escalation</h3>
-            <p>Hands off unusual requests, disputes and questions without a confirmed answer. Your team retains control of deal terms.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section id="process">
-      <div class="container">
-        <h2 class="section-title">How we work</h2>
-        <div class="steps">
-          <div class="step">
-            <h3>Agree the workflow</h3>
-            <p>Choose the channel, qualification questions, trusted sources and handoff conditions.</p>
-          </div>
-          <div class="step">
-            <h3>Connect the tools</h3>
-            <p>Prepare the knowledge base, check API access and set up where each lead goes.</p>
-          </div>
-          <div class="step">
-            <h3>Test the conversations</h3>
-            <p>Try routine and unusual inquiries in the required languages, including what happens when the CRM is unavailable.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section id="contact">
-      <div class="container">
-        <div class="contact">
-          <h2 class="section-title">Tell me about your project</h2>
-          <p>Share anonymized inquiry examples, your channels, the CRM you use and the criteria your team applies when accepting a lead.</p>
-          <a class="btn primary" href="https://wa.me/77783252075?text=Hello!%20I%20would%20like%20to%20discuss%20an%20AI%20sales%20assistant.%20Channels%20and%20types%20of%20inquiries%3A%20" target="_blank" rel="noopener noreferrer">Message on WhatsApp ↗</a>
-        </div>
-      </div>
-    </section>
-    <section id="related">
-      <div class="container">
-        <h2 class="section-title">Related services</h2>
-        <div class="buttons">
-          <a class="btn secondary" href="/en/automation/">Business automation</a>
-          <a class="btn secondary" href="/en/chatbots/">Chatbot development</a>
-          <a class="btn secondary" href="/en/websites/">Website development</a>
-        </div>
-      </div>
-    </section>
-  </main>
+  </section>
+  <section class="container benefits"><h2 class="section-title">From question to enquiry</h2><div class="steps"><article class="step"><h3>Catalogue answers</h3><p>Prices and specifications come from your own list of products and services.</p></article><article class="step"><h3>Budget-aware suggestions</h3><p>The assistant clarifies priorities and can offer a lower-priced option.</p></article><article class="step"><h3>Context for your team</h3><p>See the request, budget and contact details once the visitor agrees to a callback.</p></article></div></section><section id="process">
+    <div class="container"><h2 class="section-title">Implementation for your business</h2><p class="section-note">Start with a paid pilot for one industry and one inbound channel. Once we agree on the catalogue and workflow, I’ll quote a fixed price and schedule.</p>
+      <div class="steps"><article class="step"><h3>Catalogue and rules</h3><p>Use your products, prices and terms. Staff handle exceptions and confirm discounts and appointment times.</p></article>
+<article class="step"><h3>Telegram handoff</h3><p>With consent, save the request and send contact details, needs and budget to the owner through their Telegram bot.</p></article>
+<article class="step"><h3>Acceptance tests</h3><p>Together we test English and Russian, common objections, lead delivery and access to conversation history.</p></article></div>
+    </div>
+  </section>
+  <section id="faq" class="container"><h2 class="section-title">FAQ</h2><details><summary>Do I need an account?</summary><p>No. Choose an industry and create a sample request. The demo keeps it on this computer.</p></details><details><summary>What if the catalogue has no answer?</summary><p>You can request a callback. A team member confirms discounts, availability and special terms.</p></details><details><summary>How do I use voice?</summary><p>Enable Read aloud and allow microphone access. Review your transcript and send it. Use Stop or Esc to interrupt. Available voices depend on your device and browser.</p></details><details><summary>How much does setup cost?</summary><p>It depends on the catalogue and channels. Tell us about your business and where enquiries come in for an estimate.</p></details></section><section id="contact"><div class="container contact">
+    <h2 class="section-title">Discuss a paid pilot</h2><p>Share your industry, inbound channel and a few anonymized inquiries for a quote.</p><div class="buttons"><a class="btn primary" href="https://t.me/adosjan333" target="_blank" rel="noopener noreferrer">Telegram ↗</a><a class="btn secondary" href="https://wa.me/77783252075?text=Hello%21%20I%27d%20like%20to%20request%20implementation%20of%20an%20AI%20sales%20assistant.%20Industry%20and%20channel%3A%20" target="_blank" rel="noopener noreferrer">Request implementation · WhatsApp</a><a class="btn secondary" href="https://wa.me/77783252075?text=Hello%21%20I%27d%20like%20a%20consultation%20on%20an%20AI%20sales%20assistant%20for%20inbound%20leads." target="_blank" rel="noopener noreferrer">Get a consultation</a></div>
+  </div></section>
+</main>
   <footer class="footer">
     <div class="container footer-inner">
       <span>© 2026 Doszhan. Software development and AI solutions.</span>
